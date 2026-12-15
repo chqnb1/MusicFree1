@@ -1,0 +1,13 @@
+name: Generate Keystore
+on: workflow_dispatch
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make Key
+        run: |
+          keytool -genkeypair -v -keystore my.jks -keyalg RSA -keysize 2048 -validity 10000 -alias mykey -storepass 123456 -keypass 123456 -dname "CN=Test, OU=Test, O=Test, L=Test, ST=Test, C=US"
+          echo "====== 下面这一长串就是密钥文本，复制它 ======"
+          base64 -w 0 my.jks
+          echo ""
+          echo "====== 密码：123456  别名：mykey ======"
